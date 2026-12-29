@@ -11,5 +11,15 @@ body { margin: 0; font-family: system-ui, sans-serif; background: linear-gradien
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; }
 .card span { flex: 1; } .card.done span { text-decoration: line-through; color: #94a3b8; }
-.card button { border: 0; background: none; color: #94a3b8; cursor: pointer; font-size: 16px; }
+.remove-btn {
+  border: 0;
+  background: #ef4444;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.remove-btn:hover { background: #dc2626; }   /* darker red on hover */
 .empty { text-align: center; padding: 32px; border: 1px dashed #cbd5e1; border-radius: 12px; color: #94a3b8; }

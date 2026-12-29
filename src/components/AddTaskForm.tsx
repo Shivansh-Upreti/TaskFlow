@@ -21,9 +21,9 @@ export function AddTaskForm({ onAdd }: Props){
       <input
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder="What needs doing?"
+        placeholder="Add a new task"
       />
-      <button type="submit">Add</button>
+      <button type="submit">+</button>
     </form>
   );
 }

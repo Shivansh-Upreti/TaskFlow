@@ -18,7 +18,7 @@ export function FilterBar({ value, onChange }: Props){
         <button
           key={o.value}
           type="button"
-          className={o.value === value ? "active" : ""}
+          className={o.value == value ? "active" : ""}
           onClick={() => onChange(o.value)}
         >
           {o.label}

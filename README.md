@@ -1,32 +1,74 @@
-# React + TypeScript + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small task board built with **React 18 + TypeScript + Vite** for Assignment 1 (Session 1: Foundations) of the React 18 training.
 
-Currently, two official plugins are available:
+You can add tasks, tick them off, delete them, and filter by status. Everything is saved in the browser, so your tasks are still there after a page refresh.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add a task (empty or whitespace-only titles are ignored)
+- Toggle a task between active and done
+- Delete a task
+- Filter: **All / Active / Done**
+- Live count of open tasks, also shown in the browser tab title
+- Tasks and the selected filter persist in `localStorage` through a custom `useLocalStorage` hook
+- Empty-state message when a filter has no tasks
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- React 18.3
+- TypeScript
+- Vite
+- Plain CSS
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Getting started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+git clone https://github.com/Shivansh-Upreti/TaskFlow.git
+cd TaskFlow
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open http://localhost:5173.
+
+To make a production build:
+
+```bash
+npm run build
+```
+
+## Project structure
+
+```text
+src/
+├─ components/
+│  ├─ TaskBoard.tsx     # owns state (tasks, filter) and the task operations
+│  ├─ Header.tsx        # title + open-task count
+│  ├─ AddTaskForm.tsx   # controlled input for new tasks
+│  ├─ FilterBar.tsx     # All / Active / Done buttons
+│  ├─ TaskList.tsx      # renders the (already filtered) list or an empty state
+│  └─ TaskCard.tsx      # one task: checkbox, title, delete button
+├─ hooks/
+│  └─ useLocalStorage.ts  # useState that is saved to localStorage
+├─ types/
+│  └─ task.ts           # Task and Filter types
+├─ App.tsx
+├─ main.tsx
+└─ index.css
+```
+
+## How it works
+
+- **State lives in `TaskBoard`** and flows down to child components as props. Children report user actions back up through callbacks (`onAdd`, `onToggle`, `onDelete`).
+- **Updates are immutable.** Each change creates a new array (`[...prev, task]`, `map`, `filter`) instead of mutating the old one, so React can detect it and re-render.
+- **Derived values are not stored.** The open-task count and the filtered list are calculated during render from `tasks` and `filter`, so they can never go out of sync.
+- **`useLocalStorage`** reads the saved value once on first render (lazy initialiser) and writes it back in an effect whenever it changes.
+
+## Screenshots
+
+
+
+## Author
+
+Shivansh Upreti
