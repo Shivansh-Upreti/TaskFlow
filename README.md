@@ -70,7 +70,7 @@ src/
 ### Board
 <img width="100%" alt="board" src="https://github.com/user-attachments/assets/32ff9abf-7359-4eb3-8625-51390d6812f6" />
 
-# Local Storage
+### Local Storage
 <img width="100%" alt="localstorage" src="https://github.com/user-attachments/assets/4ed2e498-7a9a-4020-8b75-e6551b0eb5c0" />
 
 ## Author
